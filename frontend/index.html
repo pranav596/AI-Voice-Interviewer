@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice Interviewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <h1>Voice Interviewer</h1>
+    <nav aria-label="Main">
+      <button type="button" data-tab="practice">Practice</button>
+      <button type="button" data-tab="progress">Progress</button>
+      <button type="button" data-tab="history">History</button>
+    </nav>
+  </aside>
+
+  <main>
+    <p id="notice" class="notice" hidden></p>
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <div data-view="practice">
+      <section id="setup">
+        <h2>New interview</h2>
+        <p class="muted">Practise by speaking, then get scored feedback.</p>
+        <form id="setup-form" class="card">
+          <div class="grid">
+            <label>Your name (for the report)
+              <input id="name" maxlength="80" autocomplete="name">
+            </label>
+            <label>Job role
+              <input id="role" required minlength="2" maxlength="80" value="Software Engineer">
+            </label>
+            <label>Level
+              <select id="level">
+                <option value="fresher">Fresher</option>
+                <option value="junior">Junior</option>
+                <option value="senior">Senior</option>
+              </select>
+            </label>
+            <label>Type
+              <select id="kind">
+                <option value="mixed">Mixed</option>
+                <option value="technical">Technical</option>
+                <option value="behavioural">Behavioural</option>
+              </select>
+            </label>
+            <label>Questions
+              <input id="total" type="number" min="2" max="8" value="5" required>
+            </label>
+          </div>
+          <label>Resume (optional, PDF up to 2 MB)
+            <input id="resume" type="file" accept="application/pdf,.pdf">
+          </label>
+          <div id="resume-info" class="panel" hidden>
+            <p id="resume-status" role="status"></p>
+            <details><summary>See the text that will be used</summary><pre id="resume-text"></pre></details>
+            <label class="check"><input id="consent" type="checkbox">
+              I agree to send this text to the AI service. On Gemini's free tier, Google may use it to improve its products.
+            </label>
+            <button type="button" id="resume-remove" class="secondary">Remove resume</button>
+          </div>
+          <button id="start">Start interview</button>
+          <small>The PDF is not saved. Extracted text is erased when the interview ends. Do not include private details.</small>
+        </form>
+      </section>
+
+      <section id="interview" class="card" hidden>
+        <p id="progress-label" class="muted"></p>
+        <progress id="bar" max="1" value="0"></progress>
+        <h2 id="question" aria-live="polite"></h2>
+        <div class="row">
+          <button type="button" id="replay" class="secondary">Hear again</button>
+          <button type="button" id="mic">Start speaking</button>
+        </div>
+        <label>Your answer (you can edit it or type)
+          <textarea id="answer" rows="7" maxlength="4000"></textarea>
+        </label>
+        <div class="row">
+          <button type="button" id="submit">Submit answer</button>
+          <button type="button" id="quit" class="secondary">Leave</button>
+        </div>
+      </section>
+
+      <section id="report" class="card" hidden>
+        <h2>Your feedback</h2>
+        <div id="report-body"></div>
+        <div class="row">
+          <button type="button" id="download">Download PDF report</button>
+          <button type="button" id="again" class="secondary">New interview</button>
+        </div>
+      </section>
+    </div>
+
+    <div data-view="progress" hidden>
+      <h2>Performance progress</h2>
+      <div id="stats" class="stats"></div>
+      <div class="card">
+        <label>Role <select id="role-filter"></select></label>
+        <div class="chart"><canvas id="chart" role="img" aria-label="Line chart of scores across interviews"></canvas></div>
+        <p id="chart-empty" class="muted" hidden>No scored interviews yet. Demo-mode interviews are not scored.</p>
+        <small>Select a name in the legend to hide or show its line.</small>
+      </div>
+    </div>
+
+    <div data-view="history" hidden>
+      <h2>Interview history</h2>
+      <ul id="history"></ul>
+    </div>
+  </main>
+</div>
+<script src="vendor/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

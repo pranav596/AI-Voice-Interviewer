@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+httpx
+psycopg[binary]
+pytest
+pypdf
+fpdf2
